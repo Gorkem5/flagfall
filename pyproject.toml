@@ -1,0 +1,24 @@
+[project]
+name = "flagfall"
+version = "0.1.0"
+description = "Deterministic Swiss tournament and chess clock simulator"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+flagfall = "flagfall.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["flagfall"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
