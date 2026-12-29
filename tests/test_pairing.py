@@ -43,9 +43,11 @@ class PairingTests(unittest.TestCase):
         es[2].opponents, es[5].opponents = ["P6"], ["P3"]
         p = pair_round(es)
         pairs = [set(b) for b in p.boards]
-        self.assertIn({"P1", "P2"}, pairs) if False else None
-        # winners should mostly meet winners: P1 gets one of P2/P3
-        self.assertTrue(any(b & {"P1"} and b <= {"P1", "P2", "P3"} for b in pairs))
+        # 3 winners: P1 plays P2 (P3 floats down), and the losers get the float
+        self.assertEqual(pairs[0], {"P1", "P2"})
+        self.assertEqual(len(pairs), 3)
+        for pr in pairs:
+            self.assertNotIn(pr, [{"P1", "P4"}, {"P2", "P5"}, {"P3", "P6"}])
 
     def test_impossible_pairing_raises(self):
         es = field_of(2)

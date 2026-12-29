@@ -99,7 +99,9 @@ def _solve(unpaired, strict, budget):
     return None
 
 
-def _try_pair(entries, rank):
+def _try_pair(entries):
+    # FIXME: relaxes colours before trying another bye candidate, probably
+    # should be the other way round
     for strict in (True, False):
         pairs = _solve(entries, strict, [200000])
         if pairs is not None:
@@ -113,19 +115,20 @@ def pair_round(entries):
     pairs = None
 
     if len(ranked) % 2 == 0:
-        pairs = _try_pair(ranked, ranked)
+        pairs = _try_pair(ranked)
     else:
         for cand in reversed(ranked):
             if cand.had_bye:
                 continue
             rest = [e for e in ranked if e is not cand]
-            pairs = _try_pair(rest, ranked)
+            pairs = _try_pair(rest)
             if pairs is not None:
                 bye = cand
                 break
 
     if pairs is None:
-        raise PairingError("no valid pairing (everyone has already met, or no one is left for the bye)")
+        raise PairingError("no valid pairing: too many rounds for this field, no one left "
+                           "for the bye, or the search limit was hit")
 
     boards = []
     for i, (a, b) in enumerate(pairs):
