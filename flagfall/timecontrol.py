@@ -52,6 +52,17 @@ class TimeControl:
     def stage_for(self, moves_made):
         return self.stages[self.stage_index(moves_made)]
 
+    def stage_end(self, moves_made):
+        """Move count at which the current stage ends, None for sudden death."""
+        done = 0
+        for st in self.stages:
+            if st.moves is None:
+                return None
+            done += st.moves
+            if moves_made < done:
+                return done
+        return None
+
     @property
     def initial(self):
         return self.stages[0].base
