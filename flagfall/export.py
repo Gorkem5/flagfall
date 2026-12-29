@@ -4,7 +4,7 @@ from .standings import standings
 
 
 def to_dict(t):
-    rows = standings(t.players, t.rounds)
+    rows = standings(t.players, t.rounds, t.total_rounds)
     return {
         "seed": t.seed,
         "time_control": t.tc.spec,

@@ -28,7 +28,7 @@ def cmd_run(args):
         for r in t.rounds:
             print(format_round(r))
             print()
-    print(format_standings(standings(players, t.rounds)))
+    print(format_standings(standings(players, t.rounds, t.total_rounds)))
     if args.json:
         export.write(t, args.json)
         print(f"wrote {args.json}")
