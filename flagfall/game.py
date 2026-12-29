@@ -17,7 +17,7 @@ ASSUMED_GAME_LENGTH = 45  # what players budget their time for
 
 def game_rng(seed, rnd, white, black):
     """Own RNG per game so results don't depend on the order games are played in."""
-    h = hashlib.sha256(f"{seed}|{rnd}|{white}|{black}".encode()).digest()
+    h = hashlib.sha256(repr((seed, rnd, white, black)).encode()).digest()
     return random.Random(int.from_bytes(h[:8], "big"))
 
 
@@ -27,7 +27,7 @@ class GameResult:
     black: str
     result: str  # "1-0", "0-1", "1/2-1/2"
     reason: str  # mate, resign, agreed, stalemate, repetition, flag, flag-draw
-    moves: int
+    moves: int  # move number reached; if White flags, Black has made one less
     flagged: str | None = None  # name of the player whose clock ran out
     white_left: float = 0.0
     black_left: float = 0.0
@@ -57,6 +57,7 @@ def natural_result(white, black, rng):
 
 
 def think_time(clock, side, player, movenum, rng):
+    # TODO: pull the magic numbers out into a per-player "style" profile
     tc = clock.tc
     made = clock.moves[side]
     st = tc.stage_for(made)

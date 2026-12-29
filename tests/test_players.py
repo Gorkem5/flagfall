@@ -24,6 +24,11 @@ class PlayerTests(unittest.TestCase):
         self.addCleanup(os.remove, path)
         self.assertEqual(load_players(path)[0].pace, 1.0)
 
+    def test_bom_is_ok(self):
+        path = write_tmp("\ufeffname,rating\nA,1500\nB,1600\n")
+        self.addCleanup(os.remove, path)
+        self.assertEqual(load_players(path)[0].name, "A")
+
     def test_duplicate_name(self):
         path = write_tmp("name,rating\nA,1500\nA,1600\n")
         self.addCleanup(os.remove, path)

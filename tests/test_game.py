@@ -16,6 +16,17 @@ class GameTests(unittest.TestCase):
         g2 = simulate_game(A, B, tc, game_rng(7, 1, "Aino", "Bruno"), trace=True)
         self.assertEqual(g1, g2)
 
+    def test_game_independent_of_other_games(self):
+        tc = parse("10+5")
+        first = simulate_game(A, B, tc, game_rng(7, 1, "Aino", "Bruno"))
+        for i in range(5):  # play some unrelated games in between
+            simulate_game(B, A, tc, game_rng(7, 2 + i, "Bruno", "Aino"))
+        again = simulate_game(A, B, tc, game_rng(7, 1, "Aino", "Bruno"))
+        self.assertEqual(first, again)
+
+    def test_pipe_in_name_does_not_collide(self):
+        self.assertNotEqual(game_rng(1, 1, "a|b", "c").random(), game_rng(1, 1, "a", "b|c").random())
+
     def test_rng_depends_on_inputs(self):
         a = game_rng(1, 1, "x", "y").random()
         self.assertNotEqual(a, game_rng(2, 1, "x", "y").random())

@@ -16,7 +16,7 @@ class Player:
 def load_players(path):
     players = []
     seen = set()
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         missing = {"name", "rating"} - set(reader.fieldnames or [])
         if missing:
