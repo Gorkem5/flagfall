@@ -14,7 +14,8 @@ def format_round(r):
 
 
 def format_standings(rows):
-    head = f"{'#':>3}  {'Name':<20} {'Rtg':>4} {'Pts':>5} {'Bch1':>5} {'Bch':>5} {'SB':>6} {'Win':>3} {'Prog':>5} {'LoT':>3} {'WoT':>3}"
+    head = (f"{'#':>3}  {'Name':<20} {'Rtg':>4} {'Pts':>5} {'Bch1':>5} {'Bch':>5} "
+            f"{'SB':>6} {'Win':>3} {'Prog':>5} {'LoT':>3} {'WoT':>3}")
     lines = [head, "-" * len(head)]
     for r in rows:
         lines.append(f"{r.rank:>3}  {r.name:<20} {r.rating:>4} {r.score:>5.1f} {r.buchholz_cut1:>5.1f} "
