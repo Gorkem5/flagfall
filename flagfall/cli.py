@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from . import __version__
+from . import __version__, export
 from .game import simulate_game, game_rng
 from .pairing import PairingError
 from .players import PlayerFileError, load_players
@@ -29,6 +29,9 @@ def cmd_run(args):
             print(format_round(r))
             print()
     print(format_standings(standings(players, t.rounds)))
+    if args.json:
+        export.write(t, args.json)
+        print(f"wrote {args.json}")
     return 0
 
 
@@ -69,6 +72,7 @@ def build_parser():
     p.add_argument("--rounds", type=int, default=7)
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--quiet", action="store_true", help="only print the standings")
+    p.add_argument("--json", metavar="FILE", help="also write the whole run as JSON")
     p.set_defaults(fn=cmd_run)
 
     p = sub.add_parser("game", help="play one game and print the clock trace")
