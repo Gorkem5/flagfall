@@ -29,7 +29,9 @@ def _results_by_player(rounds):
     return res
 
 
-def standings(players, rounds):
+def standings(players, rounds, total_rounds=None):
+    if total_rounds is None:
+        total_rounds = len(rounds)
     res = _results_by_player(rounds)
     score = {p.name: sum(pts for _, pts in res.get(p.name, [])) for p in players}
 
@@ -46,7 +48,17 @@ def standings(players, rounds):
     rows = []
     for p in players:
         games = res.get(p.name, [])
-        opp_scores = [score[o] for o, _ in games if o is not None]
+        # a bye is counted against a virtual opponent: the player's score at the
+        # start of that round, plus the point for the bye, plus a draw for every
+        # round still to come (roughly the FIDE rule)
+        opp_scores = []
+        before = 0.0
+        for i, (o, pts) in enumerate(games):
+            if o is None:
+                opp_scores.append(before + pts + 0.5 * (total_rounds - i - 1))
+            else:
+                opp_scores.append(score[o])
+            before += pts
         buch = sum(opp_scores)
         cut1 = buch - min(opp_scores) if opp_scores else 0.0
         sb = sum(score[o] * pts for o, pts in games if o is not None)

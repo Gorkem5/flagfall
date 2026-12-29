@@ -107,6 +107,21 @@ class StandingsTests(unittest.TestCase):
         self.assertEqual(rows["C"].wins, 0)
         self.assertEqual(rows["A"].wins, 1)
 
+    def test_buchholz_uses_virtual_opponent_for_bye(self):
+        players = [Player(n, 1500) for n in "ABCD"]
+        # 3 rounds total; A has the bye in round 2 after drawing in round 1
+        rounds = [
+            Round(1, [g("A", "B", "1/2-1/2"), g("C", "D", "1-0")]),
+            Round(2, [g("B", "C", "1-0")], bye="A"),
+        ]
+        rows = {r.name: r for r in standings(players, rounds, total_rounds=3)}
+        # final scores: A 1.5, B 1.5, C 1, D 0
+        # A: opp B (1.5) + virtual (0.5 + 1 + 0.5*1) = 1.5 + 2.0
+        self.assertEqual(rows["A"].buchholz, 3.5)
+        # without a total the virtual opponent gets no future draws
+        rows = {r.name: r for r in standings(players, rounds)}
+        self.assertEqual(rows["A"].buchholz, 3.0)
+
     def test_flag_counts(self):
         rounds = [Round(1, [g("A", "B", "0-1", "flag"), g("C", "D", "1-0")])]
         rounds[0].games[0].flagged = "A"
