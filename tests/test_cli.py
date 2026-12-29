@@ -50,6 +50,11 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("W left", out)
 
+    def test_every_zero_rejected(self):
+        with self.assertRaises(SystemExit) as cm:
+            run("game", P16, "Gus Tillerman", "Ilse Vandermeer", "--every", "0")
+        self.assertEqual(cm.exception.code, 2)
+
     def test_game_unknown_player(self):
         code, _, err = run("game", P16, "Nobody", "Ilse Vandermeer")
         self.assertEqual(code, 2)

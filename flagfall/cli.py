@@ -21,7 +21,8 @@ def cmd_run(args):
     players = load_players(args.players)
     tc = parse(args.tc)
     t = run_tournament(players, tc, args.rounds, args.seed)
-    print(f"{len(players)} players, {args.rounds} rounds, time control {tc.spec}, seed {args.seed}")
+    print(f"{args.players}: {len(players)} players, {args.rounds} rounds, "
+          f"time control {tc.spec}, seed {args.seed}")
     print()
     if not args.quiet:
         for r in t.rounds:
@@ -43,6 +44,13 @@ def cmd_game(args):
     g = simulate_game(players[args.white], players[args.black], tc, rng, trace=True)
     print(format_trace(g, args.every))
     return 0
+
+
+def positive_int(s):
+    n = int(s)
+    if n < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return n
 
 
 def build_parser():
@@ -70,7 +78,7 @@ def build_parser():
     p.add_argument("--tc", default="15+10")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--round", type=int, default=1, help="round number (part of the rng key)")
-    p.add_argument("--every", type=int, default=1, help="print every Nth ply")
+    p.add_argument("--every", type=positive_int, default=1, help="print every Nth move")
     p.set_defaults(fn=cmd_game)
     return ap
 
