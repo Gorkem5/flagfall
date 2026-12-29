@@ -50,7 +50,7 @@ def standings(players, rounds):
         buch = sum(opp_scores)
         cut1 = buch - min(opp_scores) if opp_scores else 0.0
         sb = sum(score[o] * pts for o, pts in games if o is not None)
-        wins = sum(1 for _, pts in games if pts == 1.0)
+        wins = sum(1 for o, pts in games if o is not None and pts == 1.0)
         prog = 0.0
         run = 0.0
         for _, pts in games:
@@ -59,6 +59,7 @@ def standings(players, rounds):
         rows.append(Row(0, p.name, p.rating, score[p.name], buch, cut1, sb, wins, prog,
                         lost[p.name], won[p.name]))
 
+    # tie order is hardcoded for now
     rows.sort(key=lambda r: (-r.score, -r.buchholz_cut1, -r.buchholz,
                              -r.sonneborn_berger, -r.wins, -r.rating, r.name))
     for i, row in enumerate(rows, start=1):

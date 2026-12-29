@@ -99,6 +99,14 @@ class StandingsTests(unittest.TestCase):
         self.assertEqual(rows["A"].progressive, 1 + 2)
         self.assertEqual(rows["D"].progressive, 0.5 + 1.5)
 
+    def test_bye_is_a_point_but_not_a_win(self):
+        players = [Player(n, 1500) for n in "ABC"]
+        rounds = [Round(1, [g("A", "B", "1-0")], bye="C")]
+        rows = {r.name: r for r in standings(players, rounds)}
+        self.assertEqual(rows["C"].score, 1.0)
+        self.assertEqual(rows["C"].wins, 0)
+        self.assertEqual(rows["A"].wins, 1)
+
     def test_flag_counts(self):
         rounds = [Round(1, [g("A", "B", "0-1", "flag"), g("C", "D", "1-0")])]
         rounds[0].games[0].flagged = "A"

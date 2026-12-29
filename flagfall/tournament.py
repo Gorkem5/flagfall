@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 
 from .game import simulate_game, game_rng
 from .pairing import Entry, pair_round
+from .timecontrol import TimeControl
 
 
 @dataclass
@@ -14,7 +15,7 @@ class Round:
 @dataclass
 class Tournament:
     players: list
-    tc: object
+    tc: TimeControl
     seed: int
     total_rounds: int
     rounds: list = field(default_factory=list)
@@ -23,7 +24,7 @@ class Tournament:
 def run_tournament(players, tc, rounds, seed):
     if rounds < 1:
         raise ValueError("need at least one round")
-    if rounds >= len(players) and len(players) % 2 == 0:
+    if rounds >= len(players):
         raise ValueError(f"{rounds} rounds is too many for {len(players)} players")
     by_name = {p.name: p for p in players}
     entries = {p.name: Entry(p.name, p.rating) for p in players}
