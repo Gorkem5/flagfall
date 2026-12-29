@@ -17,6 +17,8 @@ class Clock:
         """Charge `spent` seconds to `side`. Returns False if that side flagged."""
         if self.flagged is not None:
             raise RuntimeError("clock already flagged")
+        if spent < 0:
+            raise ValueError("can't spend negative time")
         st = self.tc.stage_for(self.moves[side])
         left = self.left[side]
 
@@ -43,9 +45,3 @@ class Clock:
             left += self.tc.stages[idx].base
         self.left[side] = left
         return True
-
-    def free_time(self, side):
-        """How long `side` can think on the next move before flagging."""
-        st = self.tc.stage_for(self.moves[side])
-        extra = st.amount if st.mode in (DELAY,) else 0.0
-        return self.left[side] + extra

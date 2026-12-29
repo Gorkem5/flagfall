@@ -50,6 +50,17 @@ class ClockTests(unittest.TestCase):
         # 100 spent, +30 inc, +30 min added for next stage
         self.assertAlmostEqual(c.left[WHITE], before - 100 + 30 + 1800)
 
+    def test_move_after_flag_raises(self):
+        c = Clock(parse("1+0"))
+        c.move(WHITE, 100)
+        with self.assertRaises(RuntimeError):
+            c.move(BLACK, 1)
+
+    def test_negative_time_rejected(self):
+        c = Clock(parse("1+0"))
+        with self.assertRaises(ValueError):
+            c.move(WHITE, -1)
+
     def test_black_is_independent(self):
         c = Clock(parse("40/90+30,30+30"))
         for _ in range(40):

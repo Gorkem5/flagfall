@@ -25,6 +25,13 @@ class TimeControlTests(unittest.TestCase):
         self.assertEqual(tc.stage_index(40), 1)
         self.assertEqual(tc.stage_index(100), 1)
 
+    def test_three_stages(self):
+        tc = parse("20/60+30,20/30+30,15+30")
+        self.assertEqual(tc.stage_index(19), 0)
+        self.assertEqual(tc.stage_index(20), 1)
+        self.assertEqual(tc.stage_index(39), 1)
+        self.assertEqual(tc.stage_index(40), 2)
+
     def test_no_increment(self):
         st = parse("10").stages[0]
         self.assertEqual(st.mode, tcm.NONE)
